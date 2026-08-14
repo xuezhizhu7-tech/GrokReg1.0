@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>硅基章鱼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-left">
+      <div class="header-version-block">
+        <div class="header-version-main">
+          <span id="extension-update-status" class="header-version-title">硅基章鱼0.0</span>
+          <a class="header-community-link" href="https://taozi.catmaomi.shop/" target="_blank"
+            rel="noopener noreferrer">交流群</a>
+        </div>
+      </div>
+    </div>
+    <div class="header-btns">
+      <div class="run-group">
+<input type="number" id="input-run-count" class="run-count-input" value="1" min="1" title="运行次数" />
+        <button id="btn-auto-run" class="btn btn-success" title="自动执行全部步骤">自动</button>
+        <button id="btn-stop" class="btn btn-danger" title="停止当前流程" disabled>停止</button>
+      </div>
+      <button id="btn-reset" class="btn btn-ghost btn-sm" title="重置全部步骤">重置</button>
+      <button id="btn-theme" class="btn btn-ghost btn-sm header-theme-btn" title="切换主题">主题</button>
+      <div id="config-menu-shell" class="header-menu" hidden style="display:none;">
+        <button id="btn-config-menu" class="btn btn-ghost btn-sm header-config-btn" type="button" aria-haspopup="menu"
+          aria-expanded="false" data-i18n="sidepanel.config.menu">配置</button>
+        <div id="config-menu" class="header-dropdown" role="menu" aria-labelledby="btn-config-menu" hidden>
+          <label class="header-dropdown-field">
+            <span class="header-dropdown-label" data-i18n="sidepanel.language.label">语言</span>
+            <select id="select-ui-language" class="header-dropdown-select" aria-label="语言">
+              <option value="auto" data-i18n="sidepanel.language.auto">自动</option>
+              <option value="zh-CN" data-i18n="sidepanel.language.zh-CN">中文</option>
+              <option value="en-US" data-i18n="sidepanel.language.en-US">English</option>
+            </select>
+          </label>
+          <button id="btn-export-settings" class="header-dropdown-item" type="button" role="menuitem"
+            data-i18n="sidepanel.config.export">导出配置</button>
+          <button id="btn-import-settings" class="header-dropdown-item" type="button" role="menuitem"
+            data-i18n="sidepanel.config.import">导入配置</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="data-section">
+    <section id="gateway-settings-section" class="panel-section">
+      <div class="panel-section-header">
+        <span class="panel-section-number">01</span>
+        <h2 class="panel-section-title">中转网关设置</h2>
+      </div>
+      <div id="settings-card" class="data-card" data-settings-card>
+      <div class="data-row" id="row-flow-selector" style="display:none;">
+        <span class="data-label">注册</span>
+        <select id="select-flow" class="data-select" aria-label="Flow 选择">
+          <option value="grok" selected>Grok / xAI</option>
+        </select>
+      </div>
+      <div class="data-row" id="row-source-selector">
+        <span id="label-source-selector" class="data-label">来源</span>
+        <div class="data-inline">
+          <select id="select-panel-mode" class="data-select">
+            <option value="chenyme-grok2api" selected>GROK2API</option>
+            <option value="sub2api">SUB2API</option>
+          </select>
+          <button id="btn-open-target-repository" class="btn btn-outline btn-sm data-inline-btn" type="button"
+            aria-label="打开项目 GitHub 仓库" title="打开项目 GitHub 仓库">GitHub</button>
+        </div>
+      </div>
+      <div class="data-row" id="row-vps-url" style="display:none;">
+        <span class="data-label">CPA</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-vps-url" class="data-input data-input-with-icon"
+            placeholder="http://ip:port/management.html#/oauth" />
+        </div>
+      </div>
+      <div class="data-row" id="row-vps-password" style="display:none;">
+        <span class="data-label">管理密钥</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-vps-password" class="data-input data-input-with-icon"
+            placeholder="请输入 CPA 管理密钥" />
+        </div>
+      </div>
+      <div class="data-row" id="row-local-cpa-step9-mode" style="display:none;">
+        <span class="data-label">回调方式</span>
+        <div id="local-cpa-step9-mode-group" class="choice-group" role="group" aria-label="回调方式">
+          <button type="button" class="choice-btn" data-local-cpa-step9-mode="submit">服务器部署</button>
+          <button type="button" class="choice-btn" data-local-cpa-step9-mode="bypass">本地部署</button>
+        </div>
+      </div>
+      <div class="data-row" id="row-sub2api-url" style="display:none;">
+        <span class="data-label">SUB2API</span>
+        <input type="text" id="input-sub2api-url" class="data-input"
+          placeholder="填写 SUB2API 管理后台地址，例如 https://你的域名/admin/accounts" />
+      </div>
+      <div class="data-row" id="row-sub2api-email" style="display:none;">
+        <span class="data-label">账号</span>
+        <input type="text" id="input-sub2api-email" class="data-input" placeholder="填写 SUB2API 管理员邮箱" />
+      </div>
+      <div class="data-row" id="row-sub2api-password" style="display:none;">
+        <span class="data-label">密码</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-sub2api-password" class="data-input data-input-with-icon"
+            placeholder="填写 SUB2API 管理员密码" />
+        </div>
+      </div>
+      <div class="data-row" id="row-sub2api-group" style="display:none;">
+        <span class="data-label">分组</span>
+        <div class="data-inline">
+          <input type="hidden" id="input-sub2api-group" value="codex" />
+          <div id="sub2api-group-picker" class="editable-list-picker">
+            <button id="btn-sub2api-group-menu" class="data-select editable-list-trigger" type="button"
+              aria-haspopup="listbox" aria-expanded="false">
+              <span id="sub2api-group-current" class="truncate">codex</span>
+              <span class="editable-list-caret" aria-hidden="true"></span>
+            </button>
+            <div id="sub2api-group-menu" class="editable-list-menu" role="listbox" hidden></div>
+          </div>
+          <button id="btn-add-sub2api-group" class="btn btn-outline btn-sm data-inline-btn" type="button">添加</button>
+        </div>
+      </div>
+      <div class="data-row" id="row-sub2api-account-priority" hidden style="display:none;">
+        <span class="data-label">优先级</span>
+        <input type="number" id="input-sub2api-account-priority" class="data-input mono" value="1" min="1" step="1" />
+      </div>
+      <div class="data-row" id="row-sub2api-default-proxy" hidden style="display:none;">
+        <span class="data-label">默认代理</span>
+        <input type="text" id="input-sub2api-default-proxy" class="data-input" placeholder="留空则不使用代理；或填写代理名称 / ID" />
+      </div>
+      <div class="data-row" id="row-grok-sub2api-group" style="display:none;">
+        <span class="data-label">分组</span>
+        <input type="text" id="input-grok-sub2api-group" class="data-input"
+          placeholder="填写 SUB2API 中用于接收 Grok 账号的分组名称" />
+      </div>
+      <div class="data-row" id="row-grok-sub2api-account-priority" hidden style="display:none;">
+        <span class="data-label">优先级</span>
+        <input type="number" id="input-grok-sub2api-account-priority" class="data-input mono" value="1" min="1" step="1" />
+      </div>
+      <div class="data-row" id="row-grok-sub2api-default-proxy" hidden style="display:none;">
+        <span class="data-label">默认代理</span>
+        <input type="text" id="input-grok-sub2api-default-proxy" class="data-input" placeholder="留空则不使用代理；或填写代理名称 / ID" />
+      </div>
+      <div class="data-row" id="row-codex2api-url" style="display:none;">
+        <span class="data-label">Codex2API</span>
+        <input type="text" id="input-codex2api-url" class="data-input"
+          placeholder="http://localhost:8080/admin/accounts" />
+      </div>
+      <div class="data-row" id="row-codex2api-admin-key" style="display:none;">
+        <span class="data-label">管理密钥</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-codex2api-admin-key" class="data-input data-input-with-icon"
+            placeholder="请输入 Codex2API Admin Secret" />
+        </div>
+      </div>
+      <div class="data-row" id="row-openai-webchat-url" style="display:none;">
+        <span class="data-label">webchat</span>
+        <input type="text" id="input-openai-webchat-url" class="data-input"
+          placeholder="请输入 webchat 地址，例如 http://localhost:83" />
+      </div>
+      <div class="data-row" id="row-openai-webchat-key" style="display:none;">
+        <span class="data-label">管理密钥</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-openai-webchat-key" class="data-input data-input-with-icon"
+            placeholder="请输入 webchat Admin Key" />
+        </div>
+      </div>
+      <!--
+      <div class="data-row" id="row-openai-webchat-upload-toggle" style="display:none;">
+        <span class="data-label">同步</span>
+        <div class="data-inline setting-pair openai-webchat-upload-setting">
+          <label class="toggle-switch" for="input-openai-webchat-upload-enabled" title="开启后，OpenAI 流程末尾同步当前 ChatGPT 会话到 webchat">
+            <input type="checkbox" id="input-openai-webchat-upload-enabled" />
+            <span class="toggle-switch-track" aria-hidden="true">
+              <span class="toggle-switch-thumb"></span>
+            </span>
+            <span>同步到 webchat</span>
+          </label>
+          <span id="display-openai-webchat-upload-hint" class="setting-caption">请选择 webchat 来源并完成配置后再开启同步。</span>
+        </div>
+      </div>
+      -->
+      <div class="data-row" id="row-openai-webchat-upload-status" style="display:none;">
+        <span class="data-label">上传状态</span>
+        <span id="display-openai-webchat-upload-status" class="data-value mono truncate">未开始</span>
+      </div>
+      <div class="data-row" id="row-openai-chatgpt2api-url" style="display:none;">
+        <span class="data-label">ChatGPT2API</span>
+        <input type="text" id="input-openai-chatgpt2api-url" class="data-input"
+          placeholder="http://localhost:8000" />
+      </div>
+      <div class="data-row" id="row-openai-chatgpt2api-key" style="display:none;">
+        <span class="data-label">管理密钥</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-openai-chatgpt2api-key" class="data-input data-input-with-icon"
+            placeholder="请输入 ChatGPT2API Admin Key" />
+        </div>
+      </div>
+      <div class="data-row" id="row-openai-chatgpt2api-upload-status" style="display:none;">
+        <span class="data-label">上传状态</span>
+        <span id="display-openai-chatgpt2api-upload-status" class="data-value mono truncate">未开始</span>
+      </div>
+      <div class="data-row" id="row-kiro-rs-url" style="display:none;">
+        <span class="data-label">kiro.rs</span>
+        <input type="text" id="input-kiro-rs-url" class="data-input"
+          placeholder="请输入 kiro.rs 管理地址" />
+      </div>
+      <div class="data-row" id="row-kiro-rs-key" style="display:none;">
+        <span class="data-label">API Key</span>
+        <div class="data-inline">
+          <div class="input-with-icon">
+            <input type="text" id="input-kiro-rs-key" class="data-input data-input-with-icon"
+              placeholder="请输入 kiro.rs API Key" />
+          </div>
+          <button id="btn-test-kiro-rs" class="btn btn-ghost btn-xs data-inline-btn" type="button">测试</button>
+        </div>
+      </div>
+      <div class="data-row" id="row-kiro-rs-test-status" style="display:none;">
+        <span class="data-label">连接测试</span>
+        <span id="display-kiro-rs-test-status" class="data-value mono">未测试</span>
+      </div>
+      <div class="data-row" id="row-kiro-web-status" style="display:none;">
+        <span class="data-label">Kiro Web</span>
+        <span id="display-kiro-web-status" class="data-value mono">未开始</span>
+      </div>
+      <div class="data-row" id="row-kiro-login-url" style="display:none;">
+        <span class="data-label">注册入口</span>
+        <span id="display-kiro-login-url" class="data-value mono">未打开</span>
+      </div>
+      <div class="data-row" id="row-kiro-upload-status" style="display:none;">
+        <span class="data-label">上传状态</span>
+        <span id="display-kiro-upload-status" class="data-value mono">未开始</span>
+      </div>
+      <div class="data-row" id="row-chenyme-grok2api-url" style="display:none;">
+        <span class="data-label">GROK2API</span>
+        <input type="text" id="input-chenyme-grok2api-url" class="data-input"
+          placeholder="请输入 GROK2API 地址，例如 http://localhost:8000" />
+      </div>
+      <div class="data-row" id="row-chenyme-grok2api-username" style="display:none;">
+        <span class="data-label">用户名</span>
+        <input type="text" id="input-chenyme-grok2api-username" class="data-input"
+          placeholder="请输入 GROK2API 管理员用户名" />
+      </div>
+      <div class="data-row" id="row-chenyme-grok2api-password" style="display:none;">
+        <span class="data-label">密码</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-chenyme-grok2api-password" class="data-input data-input-with-icon"
+            placeholder="请输入 GROK2API 管理员密码" />
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="mail-settings-section" class="panel-section">
+      <div class="panel-section-header">
+        <span class="panel-section-number">02</span>
+        <h2 class="panel-section-title">域名邮箱设置</h2>
+      </div>
+      <div id="mail-settings-card" class="data-card" data-settings-card>
+      <div class="data-row" id="row-custom-password" hidden style="display:none;">
+        <span class="data-label">账户密码</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-password" class="data-input data-input-with-icon"
+            placeholder="账户密码，留空则自动生成" />
+        </div>
+      </div>
+      <div class="data-row" id="row-plus-mode" style="display:none;">
+        <span class="data-label">Plus 模式</span>
+        <div class="data-inline setting-pair">
+          <div class="setting-group setting-group-primary">
+            <label class="toggle-switch" for="input-plus-mode-enabled" title="开启后使用 Plus Checkout 支付授权流程">
+              <input type="checkbox" id="input-plus-mode-enabled" disabled />
+              <span class="toggle-switch-track" aria-hidden="true">
+                <span class="toggle-switch-thumb"></span>
+              </span>
+            </label>
+          </div>
+          <span class="setting-caption">Plus 订阅链路</span>
+        </div>
+      </div>
+      <div class="data-row" id="row-plus-account-access-strategy" style="display:none;">
+        <span class="data-label">账号接入策略</span>
+        <div class="data-inline">
+          <select id="select-plus-account-access-strategy" class="data-select">
+            <option value="oauth">OAuth</option>
+            <option value="codex_session">使用会话 JSON 导入</option>
+          </select>
+          <span class="setting-caption" id="plus-account-access-strategy-caption">当前来源仅支持 OAuth</span>
+        </div>
+      </div>
+      <div class="data-row" id="row-plus-payment-method" style="display:none;">
+        <span class="data-label">Plus 支付</span>
+        <div class="data-inline">
+          <select id="select-plus-payment-method" class="data-select">
+            <option value="none">无需支付</option>
+            <option value="paypal-hosted">PayPal 无卡直绑</option>
+            <option value="paypal" selected>PayPal</option>
+          </select>
+          <span class="setting-caption" id="plus-payment-method-caption">PayPal 订阅链路</span>
+        </div>
+      </div>
+      <div class="data-row" id="row-paypal-account" style="display:none;">
+        <span class="data-label">PayPal 账号</span>
+        <div class="data-inline">
+          <input type="hidden" id="select-paypal-account" value="" />
+          <div id="paypal-account-picker" class="editable-list-picker">
+            <button id="btn-paypal-account-menu" class="data-select editable-list-trigger" type="button"
+              aria-haspopup="listbox" aria-expanded="false">
+              <span id="paypal-account-current" class="truncate">请先添加 PayPal 账号</span>
+              <span class="editable-list-caret" aria-hidden="true"></span>
+            </button>
+            <div id="paypal-account-menu" class="editable-list-menu" role="listbox" hidden></div>
+          </div>
+          <button id="btn-add-paypal-account" class="btn btn-outline btn-sm data-inline-btn" type="button">添加</button>
+        </div>
+      </div>
+      <div class="data-row" id="row-hosted-checkout-verification-url" style="display:none;">
+        <span class="data-label">直绑验证码</span>
+        <input type="text" id="input-hosted-checkout-verification-url" class="data-input"
+          placeholder="用于读取 PayPal / OpenAI 验证码的接口地址" autocomplete="off" />
+      </div>
+      <div class="data-row" id="row-hosted-checkout-phone" style="display:none;">
+        <span class="data-label">直绑电话</span>
+        <input type="text" id="input-hosted-checkout-phone" class="data-input"
+          placeholder="填 10 位美国本地号码，不要带 +1" autocomplete="tel" />
+      </div>
+      <div class="data-row" id="row-plus-hosted-checkout-oauth-delay" style="display:none;">
+        <span class="data-label">成功等待</span>
+        <div class="data-inline">
+          <input type="number" id="input-plus-hosted-checkout-oauth-delay-seconds" class="data-input auto-delay-input"
+            value="3" min="0" max="120" step="1" />
+          <span class="setting-caption">支付成功页出现后再继续账号接入</span>
+        </div>
+      </div>
+      <div class="data-row" id="row-mail-provider">
+        <span class="data-label">邮箱服务</span>
+        <div class="data-inline">
+          <select id="select-mail-provider" class="data-select">
+            <option value="cloudflare-temp-email">Cloudflare Temp Email（推荐）</option>
+            <option value="cloudmail">Cloud Mail</option>
+          </select>
+          <button id="btn-mail-login" class="btn btn-outline btn-sm data-inline-btn" type="button" disabled>登录</button>
+        </div>
+      </div>
+      <div class="data-row" id="row-auto-run-controls" hidden style="display:none;">
+        <span class="data-label">注册邮箱</span>
+        <div class="data-inline">
+          <input type="text" id="input-email" class="data-input" placeholder="自动生成或手动粘贴邮箱" />
+          <button id="btn-fetch-email" class="btn btn-outline btn-sm data-inline-btn" type="button">获取</button>
+        </div>
+      </div>
+    </div>
+    <div id="cloudflare-temp-email-section" class="data-card mail-provider-card" data-settings-card style="display:none;">
+      <div class="section-mini-header">
+        <div class="section-mini-copy">
+          <span class="section-label">Cloudflare Temp Email</span>
+          <span class="data-value">用于生成邮箱或接收转发邮件</span>
+        </div>
+      </div>
+      <div class="data-row" id="row-temp-email-base-url" style="display:none;">
+        <span class="data-label">Temp API</span>
+        <input type="text" id="input-temp-email-base-url" class="data-input" placeholder="https://your-worker-domain" />
+      </div>
+      <div class="data-row" id="row-temp-email-admin-auth" style="display:none;">
+        <span class="data-label">Admin Auth</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-temp-email-admin-auth" class="data-input data-input-with-icon"
+            placeholder="Cloudflare Temp Email admin password" />
+        </div>
+      </div>
+      <div class="data-row" id="row-temp-email-custom-auth" hidden style="display:none;">
+        <span class="data-label">Custom Auth</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-temp-email-custom-auth" class="data-input data-input-with-icon"
+            placeholder="仅当站点启用了访问密码时再填写；这是额外鉴权，不替代 Admin Auth。" />
+        </div>
+      </div>
+      <div class="data-row" id="row-temp-email-lookup-mode" style="display:none;">
+        <span class="data-label">查信方式</span>
+        <div id="temp-email-lookup-mode-group" class="choice-group" role="group" aria-label="Cloudflare Temp Email 查信方式">
+          <button type="button" class="choice-btn" data-temp-email-lookup-mode="receive-mailbox">邮件接收</button>
+          <button type="button" class="choice-btn" data-temp-email-lookup-mode="registration-email">注册邮箱</button>
+        </div>
+      </div>
+      <div class="data-row" id="row-temp-email-receive-mailbox" style="display:none;">
+        <span class="data-label">邮件接收</span>
+        <input type="text" id="input-temp-email-receive-mailbox" class="data-input"
+          placeholder="用于接收转发邮件的邮箱，例如 1@email.example.com" />
+      </div>
+      <div class="data-row" id="row-temp-email-subdomain-mode" hidden style="display:none;">
+        <span class="data-label">子域模式</span>
+        <div class="data-inline temp-email-subdomain-mode-wrap">
+          <input type="checkbox" id="input-temp-email-use-random-subdomain" hidden />
+          <input type="checkbox" id="input-temp-email-use-fixed-subdomain" hidden />
+          <div id="temp-email-subdomain-mode-group" class="choice-group" role="group"
+            aria-label="Cloudflare Temp Email 子域模式">
+            <button type="button" class="choice-btn" data-temp-email-subdomain-mode="none">不使用</button>
+            <button type="button" class="choice-btn" data-temp-email-subdomain-mode="random"
+              title="依赖后端 RANDOM_SUBDOMAIN_DOMAINS 配置">随机</button>
+            <button type="button" class="choice-btn" data-temp-email-subdomain-mode="fixed"
+              title="依赖后端 ENABLE_CREATE_ADDRESS_SUBDOMAIN_MATCH 配置">固定</button>
+          </div>
+          <span id="temp-email-subdomain-mode-caption" class="setting-caption setting-caption-left">按基础域名直接生成</span>
+        </div>
+      </div>
+      <div class="data-row" id="row-temp-email-fixed-subdomain-prefix" hidden style="display:none;">
+        <span class="data-label">子域前缀</span>
+        <div class="data-inline temp-email-subdomain-prefix-wrap">
+          <input type="text" id="input-temp-email-subdomain-prefix" class="data-input"
+            placeholder="例如 team；基础域名为 mail.example.com 时生成 xxx@team.mail.example.com"
+            aria-describedby="temp-email-subdomain-prefix-feedback temp-email-effective-domain-preview" />
+          <span id="temp-email-subdomain-prefix-feedback" class="field-feedback" aria-live="polite"></span>
+          <span id="temp-email-effective-domain-preview" class="field-feedback field-feedback-muted"></span>
+        </div>
+      </div>
+      <div class="data-row" id="row-temp-email-domain" style="display:none;">
+        <span class="data-label" id="label-temp-email-domain">Temp 域名</span>
+        <div class="data-inline">
+          <input type="hidden" id="select-temp-email-domain" value="" />
+          <div id="temp-email-domain-picker" class="editable-list-picker">
+            <button id="btn-temp-email-domain-menu" class="data-select editable-list-trigger" type="button"
+              aria-haspopup="listbox" aria-expanded="false">
+              <span id="temp-email-domain-current" class="truncate">请先更新域名</span>
+              <span class="editable-list-caret" aria-hidden="true"></span>
+            </button>
+            <div id="temp-email-domain-menu" class="editable-list-menu" role="listbox" hidden></div>
+          </div>
+          <input type="text" id="input-temp-email-domain" class="data-input" placeholder="例如 mail.example.com"
+            style="display:none;" />
+          <button id="btn-temp-email-domain-mode" class="btn btn-outline btn-sm" type="button">更新</button>
+        </div>
+      </div>
+    </div>
+    <div id="cloud-mail-section" class="data-card mail-provider-card" data-settings-card style="display:none;">
+      <div class="section-mini-header">
+        <div class="section-mini-copy">
+          <span class="section-label">Cloud Mail</span>
+          <span class="data-value">用于生成邮箱或接收转发邮件（skymail.ink API）</span>
+        </div>
+      </div>
+      <div class="data-row" id="row-cloud-mail-base-url" style="display:none;">
+        <span class="data-label">API 地址</span>
+        <input type="text" id="input-cloud-mail-base-url" class="data-input" placeholder="https://your-cloudmail-domain" />
+      </div>
+      <div class="data-row" id="row-cloud-mail-admin-email" style="display:none;">
+        <span class="data-label">管理员邮箱</span>
+        <input type="text" id="input-cloud-mail-admin-email" class="data-input" placeholder="admin@example.com" />
+      </div>
+      <div class="data-row" id="row-cloud-mail-admin-password" style="display:none;">
+        <span class="data-label">管理员密码</span>
+        <div class="input-with-icon">
+          <input type="text" id="input-cloud-mail-admin-password" class="data-input data-input-with-icon"
+            placeholder="Cloud Mail 管理员密码" />
+        </div>
+      </div>
+      <div class="data-row" id="row-cloud-mail-receive-mailbox" style="display:none;">
+        <span class="data-label">邮件接收</span>
+        <input type="text" id="input-cloud-mail-receive-mailbox" class="data-input"
+          placeholder="用于接收转发邮件的邮箱，例如 1@email.example.com" />
+      </div>
+      <div class="data-row" id="row-cloud-mail-domain" style="display:none;">
+        <span class="data-label">域名</span>
+        <input type="text" id="input-cloud-mail-domain" class="data-input" placeholder="例如 mail.example.com" />
+      </div>
+    </div>
+    </section>
+  </section>
+
+  <section id="workflow-log-section" class="panel-section">
+    <div class="panel-section-header">
+      <span class="panel-section-number">03</span>
+      <h2 class="panel-section-title">流程以及日志</h2>
+    </div>
+    <div id="workflow-runtime-card" class="data-card runtime-card" style="display:none;">
+      <div class="data-row" id="row-grok-register-status" style="display:none;">
+        <span class="data-label">Grok 注册</span>
+        <span id="display-grok-register-status" class="data-value mono">未开始</span>
+      </div>
+      <div class="data-row" id="row-grok-sso-status" style="display:none;">
+        <span class="data-label">SSO 状态</span>
+        <span id="display-grok-sso-status" class="data-value mono">未提取</span>
+      </div>
+      <div class="data-row" id="row-grok-sso-settings" style="display:none;">
+        <span class="data-label">SSO Cookie</span>
+        <div class="data-inline">
+          <span id="display-grok-sso-cookie" class="data-value mono">未提取</span>
+          <button id="btn-copy-grok-sso" class="btn btn-ghost btn-xs data-inline-btn" type="button">复制</button>
+          <button id="btn-clear-grok-sso" class="btn btn-ghost btn-xs data-inline-btn" type="button">清空</button>
+        </div>
+      </div>
+      <div class="data-row" id="row-grok-upload-status" style="display:none;">
+        <span class="data-label">发布状态</span>
+        <span id="display-grok-upload-status" class="data-value mono">未开始</span>
+      </div>
+      <div class="data-row" id="row-step6-cookie-settings" hidden style="display:none;">
+        <span class="data-label">第六步</span>
+        <div class="data-inline">
+          <div class="setting-group setting-group-primary step6-cookie-cleanup-setting">
+            <span class="setting-caption setting-caption-left">清 Cookies</span>
+            <label class="toggle-switch" for="input-step6-cookie-cleanup-enabled">
+              <input type="checkbox" id="input-step6-cookie-cleanup-enabled" />
+              <span class="toggle-switch-track" aria-hidden="true">
+                <span class="toggle-switch-thumb"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="data-row" id="row-shared-auto-run" hidden style="display:none;">
+        <span class="data-label">自动重试</span>
+        <div class="data-inline setting-pair">
+          <div class="setting-group setting-group-primary">
+            <label class="toggle-switch" for="input-auto-skip-failures">
+              <input type="checkbox" id="input-auto-skip-failures" />
+              <span class="toggle-switch-track" aria-hidden="true">
+                <span class="toggle-switch-thumb"></span>
+              </span>
+            </label>
+          </div>
+          <div class="setting-group setting-group-secondary auto-step-delay-setting">
+            <span class="setting-caption">步间间隔</span>
+            <div class="setting-controls">
+              <input type="number" id="input-auto-step-delay-seconds" class="data-input auto-delay-input" value=""
+                min="0" max="600" step="1" title="步间延迟秒数，0 或留空则不延迟" />
+              <span class="data-unit">秒</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="data-row" id="row-auto-run-thread-interval" hidden style="display:none;">
+        <span class="data-label">线程间隔</span>
+        <div class="data-inline">
+          <div class="setting-controls">
+            <input type="number" id="input-auto-skip-failures-thread-interval-minutes"
+              class="data-input auto-delay-input" value="0" min="0" max="1440" step="1" title="兜底模式下，两轮线程之间的等待分钟数" />
+            <span class="data-unit">分钟</span>
+          </div>
+        </div>
+      </div>
+      <div class="data-row" id="row-step-execution-range" hidden style="display:none;">
+        <span class="data-label">执行范围</span>
+        <div class="data-inline setting-pair step-execution-range-setting">
+          <div class="setting-group setting-group-primary">
+            <label class="toggle-switch" for="input-step-execution-range-enabled" title="开启后，只执行指定起止步骤，范围外步骤禁用">
+              <input type="checkbox" id="input-step-execution-range-enabled" />
+              <span class="toggle-switch-track" aria-hidden="true">
+                <span class="toggle-switch-thumb"></span>
+              </span>
+              <span>启用</span>
+            </label>
+          </div>
+          <div class="setting-group setting-group-secondary step-range-controls">
+            <span class="setting-caption">节点</span>
+            <select id="input-step-execution-range-from" class="data-select step-range-input" title="允许执行的起始节点"></select>
+            <span class="data-unit">到</span>
+            <select id="input-step-execution-range-to" class="data-select step-range-input" title="允许执行的结束节点"></select>
+          </div>
+        </div>
+      </div>
+      <div class="data-row" id="row-oauth-display" hidden style="display:none;">
+        <span class="data-label">OAuth</span>
+        <span id="display-oauth-url" class="data-value mono truncate">等待中...</span>
+      </div>
+      <div class="data-row" id="row-oauth-callback" hidden style="display:none;">
+        <span class="data-label">回调</span>
+        <div class="data-inline data-value-actions">
+          <span id="display-localhost-url" class="data-value data-value-fill mono truncate">等待中...</span>
+        </div>
+      </div>
+    </div>
+    <div id="status-bar" class="status-bar">
+      <div class="status-dot"></div>
+      <span id="display-status">就绪</span>
+    </div>
+    <div id="auto-continue-bar" class="auto-continue-bar" style="display:none;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+      <span class="auto-hint">先自动获取邮箱，或手动粘贴邮箱后再继续</span>
+      <button id="btn-auto-continue" class="btn btn-primary btn-sm">继续</button>
+    </div>
+    <div id="auto-countdown-bar" class="auto-countdown-bar" style="display:none;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+      <div class="auto-countdown-copy">
+        <span id="auto-countdown-title" class="auto-countdown-title">等待继续</span>
+        <span id="auto-countdown-meta" class="auto-countdown-meta">等待倒计时开始...</span>
+      </div>
+      <div class="auto-countdown-actions">
+        <button id="btn-auto-run-now" class="btn btn-primary btn-sm" type="button">立即开始</button>
+        <button id="btn-auto-cancel-schedule" class="btn btn-outline btn-sm" type="button">取消</button>
+      </div>
+    </div>
+
+    <section id="steps-section" class="workflow-subsection">
+    <div class="steps-header">
+      <span class="section-label">流程</span>
+      <span id="steps-progress" class="steps-progress">0 / 9</span>
+    </div>
+    <div class="steps-list"></div>
+  </section>
+
+    <section id="log-section" class="workflow-subsection">
+    <div class="log-header">
+      <span class="section-label">日志</span>
+      <div class="log-header-actions">
+        <button id="btn-open-account-records" class="btn btn-ghost btn-xs" title="查看账号记录">记录</button>
+        <button id="btn-clear-log" class="btn btn-ghost btn-xs" title="清空日志">清空</button>
+      </div>
+    </div>
+    <div id="log-area"></div>
+  </section>
+  </section>
+
+  <div id="account-records-overlay" class="account-records-overlay" hidden>
+    <div class="account-records-panel">
+      <div class="account-records-panel-header">
+        <div class="account-records-panel-copy">
+          <span class="account-records-panel-title">账号记录</span>
+          <span id="account-records-meta" class="account-records-panel-meta">暂无账号记录</span>
+        </div>
+        <div class="account-records-panel-actions">
+          <button id="btn-close-account-records" class="modal-close" type="button" aria-label="关闭">×</button>
+        </div>
+      </div>
+      <div class="account-records-toolbar">
+        <div id="account-records-stats" class="account-records-stats" role="group" aria-label="账号记录筛选"></div>
+        <div class="account-records-toolbar-actions">
+          <button id="btn-toggle-account-records-selection" class="btn btn-ghost btn-xs" type="button">多选</button>
+          <button id="btn-delete-selected-account-records" class="btn btn-ghost btn-xs" type="button" hidden
+            disabled>删除选中</button>
+          <button id="btn-clear-account-records" class="btn btn-ghost btn-xs" type="button">清理记录</button>
+        </div>
+      </div>
+      <div id="account-records-list" class="account-records-list"></div>
+      <div class="account-records-pagination">
+        <button id="btn-account-records-prev" class="btn btn-outline btn-xs" type="button">上一页</button>
+        <span id="account-records-page-label" class="account-records-page-label mono">0 / 0</span>
+        <button id="btn-account-records-next" class="btn btn-outline btn-xs" type="button">下一页</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="shared-form-modal" class="modal-overlay" hidden>
+    <div class="modal-card modal-card-form">
+      <div class="modal-header">
+        <span id="shared-form-modal-title" class="modal-title">添加账号</span>
+        <button id="btn-shared-form-modal-close" class="modal-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <p id="shared-form-modal-message" class="modal-message" hidden></p>
+      <p id="shared-form-modal-alert" class="modal-alert" hidden></p>
+      <div id="shared-form-modal-fields" class="modal-form-fields"></div>
+      <div class="modal-actions">
+        <button id="btn-shared-form-modal-cancel" class="btn btn-ghost btn-sm" type="button">取消</button>
+        <button id="btn-shared-form-modal-confirm" class="btn btn-primary btn-sm" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="auto-start-modal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title">启动自动</span>
+        <button id="btn-auto-start-close" class="modal-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <p id="auto-start-message" class="modal-message">检测到已有流程进度，选择继续当前还是重新开始。</p>
+      <p id="auto-start-alert" class="modal-alert" hidden></p>
+      <div id="modal-option-row" class="modal-option-row" hidden>
+        <label class="modal-option-label" for="modal-option-input">
+          <input type="checkbox" id="modal-option-input" />
+          <span id="modal-option-text">不再提示</span>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-auto-start-cancel" class="btn btn-ghost btn-sm" type="button">取消</button>
+        <button id="btn-auto-start-restart" class="btn btn-outline btn-sm" type="button">重新开始</button>
+        <button id="btn-auto-start-continue" class="btn btn-primary btn-sm" type="button">继续当前</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <input id="input-import-settings-file" type="file" accept=".json,application/json" hidden />
+  <script src="../paypal-utils.js"></script>
+  <script src="../flows/grok/index.js"></script>
+  <script src="../flows/grok/workflow.js"></script>
+  <script src="../flows/index.js"></script>
+  <script src="../core/flow-kernel/flow-registry.js"></script>
+  <script src="../shared/i18n/catalog.js"></script>
+  <script src="../shared/i18n/runtime.js"></script>
+  <script src="i18n-static.js"></script>
+  <script src="../core/flow-kernel/settings-schema.js"></script>
+  <script src="../core/flow-kernel/flow-capabilities.js"></script>
+  <script src="../data/step-definitions.js"></script>
+  <script src="account-pool-ui.js"></script>
+  <script src="form-dialog.js"></script>
+  <script src="editable-list-picker.js"></script>
+  <script src="paypal-manager.js"></script>
+  <script src="account-records-manager.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+
+</html>
