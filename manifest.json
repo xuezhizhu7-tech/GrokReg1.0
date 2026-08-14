@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "硅基章鱼",
-  "version": "1.0",
-  "version_name": "硅基章鱼1.0",
+  "version": "1.1",
+  "version_name": "硅基章鱼1.1",
   "description": "用于自动执行 Grok / xAI 多步骤注册流程",
   "permissions": [
     "sidePanel",

@@ -25,6 +25,7 @@ const btnClearAccountRecords = document.getElementById('btn-clear-account-record
 const btnToggleAccountRecordsSelection = document.getElementById('btn-toggle-account-records-selection');
 const btnDeleteSelectedAccountRecords = document.getElementById('btn-delete-selected-account-records');
 const extensionUpdateStatus = document.getElementById('extension-update-status');
+const btnCommunityWechat = document.getElementById('btn-community-wechat');
 const settingsCards = Array.from(document.querySelectorAll('[data-settings-card]'));
 const selectFlow = document.getElementById('select-flow');
 const accountContributionPanel = document.getElementById('contribution-mode-panel');
@@ -1543,6 +1544,12 @@ const MAIL_PROVIDER_LOGIN_CONFIGS = {
     url: 'https://github.com/QLHazyCoder/cloudflare_temp_email',
     buttonLabel: 'GitHub',
     buttonTitle: '打开 Cloudflare Temp Email GitHub 仓库',
+  },
+  cloudmail: {
+    label: 'Cloud Mail GitHub',
+    url: 'https://github.com/maillab/cloud-mail',
+    buttonLabel: 'GitHub',
+    buttonTitle: '打开 Cloud Mail GitHub 仓库',
   },
 };
 const IP_PROXY_SERVICE_LOGIN_CONFIGS = {
@@ -11824,9 +11831,23 @@ function initializeExtensionVersionInfo() {
 
   const manifest = chrome.runtime.getManifest();
   const localVersion = String(manifest?.version_name || '').trim()
-    || (manifest?.version ? `硅基章鱼${manifest.version}` : '');
-  extensionUpdateStatus.textContent = localVersion || '硅基章鱼0.0';
-  extensionUpdateStatus.classList.add('is-version-label');
+    || (manifest?.version ? `硅基章鱼${manifest.version}` : '')
+    || '硅基章鱼0.0';
+  const match = localVersion.match(/^(.*?)([\d][\d.]*)$/);
+  const appName = (match ? match[1] : localVersion).trim() || localVersion;
+  const appVersion = match ? match[2].trim() : '';
+
+  extensionUpdateStatus.textContent = '';
+  const nameEl = document.createElement('span');
+  nameEl.className = 'header-app-name';
+  nameEl.textContent = appName;
+  extensionUpdateStatus.appendChild(nameEl);
+  if (appVersion) {
+    const versionEl = document.createElement('span');
+    versionEl.className = 'header-app-version';
+    versionEl.textContent = `v${appVersion}`;
+    extensionUpdateStatus.appendChild(versionEl);
+  }
 }
 
 function getContributionUpdateHintMessage(snapshot = currentContributionContentSnapshot) {
@@ -13276,6 +13297,15 @@ async function copyTextToClipboard(text) {
   }
   await navigator.clipboard.writeText(value);
 }
+
+btnCommunityWechat?.addEventListener('click', async () => {
+  try {
+    await copyTextToClipboard('QQ_948');
+    showToast('微信号已复制：QQ_948', 'success');
+  } catch (error) {
+    showToast(error?.message || '复制微信号失败。', 'error');
+  }
+});
 
 btnCopyGrokSso?.addEventListener('click', async () => {
   try {

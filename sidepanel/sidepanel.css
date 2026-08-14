@@ -122,9 +122,17 @@ header {
 .header-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
   flex: 1;
+}
+
+.header-logo {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  box-shadow: 0 3px 8px rgba(22, 32, 37, 0.18);
 }
 
 .header-version-block {
@@ -137,15 +145,15 @@ header {
 .header-version-main {
   min-width: 0;
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .header-version-title {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-width: 0;
   flex: 0 1 auto;
   white-space: nowrap;
@@ -153,10 +161,31 @@ header {
   text-overflow: ellipsis;
 }
 
-.header-version-title.is-version-label { color: var(--blue); }
+.header-app-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.header-app-version {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
 
 .header-community-link {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -165,10 +194,14 @@ header {
   border-radius: 4px;
   background: var(--orange-soft);
   color: var(--orange);
+  font-family: inherit;
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
+  cursor: pointer;
   box-shadow: 0 1px 4px var(--orange-soft);
   transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
 }

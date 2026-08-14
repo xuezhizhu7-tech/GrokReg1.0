@@ -16,11 +16,12 @@
 <body>
   <header>
     <div class="header-left">
+      <img class="header-logo" src="../icons/icon48.png" alt="硅基章鱼" />
       <div class="header-version-block">
         <div class="header-version-main">
           <span id="extension-update-status" class="header-version-title">硅基章鱼0.0</span>
-          <a class="header-community-link" href="https://taozi.catmaomi.shop/" target="_blank"
-            rel="noopener noreferrer">交流群</a>
+          <button type="button" id="btn-community-wechat" class="header-community-link"
+            title="点击复制微信号 QQ_948">群已满，加群主微信，拉你入群 微信号：QQ_948</button>
         </div>
       </div>
     </div>
@@ -367,21 +368,21 @@
         </div>
       </div>
       <div class="data-row" id="row-temp-email-base-url" style="display:none;">
-        <span class="data-label">Temp API</span>
+        <span class="data-label">服务地址</span>
         <input type="text" id="input-temp-email-base-url" class="data-input" placeholder="https://your-worker-domain" />
       </div>
       <div class="data-row" id="row-temp-email-admin-auth" style="display:none;">
-        <span class="data-label">Admin Auth</span>
+        <span class="data-label">管理密码</span>
         <div class="input-with-icon">
           <input type="text" id="input-temp-email-admin-auth" class="data-input data-input-with-icon"
-            placeholder="Cloudflare Temp Email admin password" />
+            placeholder="Cloudflare Temp Email 管理员密码" />
         </div>
       </div>
       <div class="data-row" id="row-temp-email-custom-auth" hidden style="display:none;">
         <span class="data-label">Custom Auth</span>
         <div class="input-with-icon">
           <input type="text" id="input-temp-email-custom-auth" class="data-input data-input-with-icon"
-            placeholder="仅当站点启用了访问密码时再填写；这是额外鉴权，不替代 Admin Auth。" />
+            placeholder="仅当站点启用了访问密码时再填写；这是额外鉴权，不替代管理密码。" />
         </div>
       </div>
       <div class="data-row" id="row-temp-email-lookup-mode" style="display:none;">

@@ -299,7 +299,7 @@
     '\u4f1a\u8bdd\u524d\u7f00\uff0c\u4f8b\u5982 ZC28qZ0KQL': 'Session prefix, e.g. ZC28qZ0KQL',
     '\u63a5\u7801\u4ef7\u683c\u4e0a\u9650\uff1b\u53ef\u7a7a\uff08\u7a7a=\u4e0d\u8bbe\u4e0a\u9650\uff09': 'SMS price cap; can be empty (empty = no upper limit)',
     '\u63a5\u7801\u6700\u4f4e\u8d2d\u4e70\u4ef7\uff1b\u53ef\u7a7a\uff08\u7a7a=\u4e0d\u8bbe\u4e0b\u9650\uff09': 'Minimum SMS buy price; can be empty (empty = no lower limit)',
-    '\u4ec5\u5f53\u7ad9\u70b9\u542f\u7528\u4e86\u8bbf\u95ee\u5bc6\u7801\u65f6\u518d\u586b\u5199\uff1b\u8fd9\u662f\u989d\u5916\u9274\u6743\uff0c\u4e0d\u66ff\u4ee3 Admin Auth\u3002': 'Only fill in if the site has an access password; this is additional auth, does not replace Admin Auth.',
+    '\u4ec5\u5f53\u7ad9\u70b9\u542f\u7528\u4e86\u8bbf\u95ee\u5bc6\u7801\u65f6\u518d\u586b\u5199\uff1b\u8fd9\u662f\u989d\u5916\u9274\u6743\uff0c\u4e0d\u66ff\u4ee3\u7ba1\u7406\u5bc6\u7801\u3002': 'Only fill in if the site has an access password; this is additional auth, does not replace the admin password.',
     '\u8fdb\u5165\u8d21\u732e\u6a21\u5f0f\u5e76\u6253\u5f00\u5b98\u7f51\u9875': 'Enter contribution mode and open portal page',
     '\u53ef\u7559\u7a7a\uff0c\u5c06\u663e\u793a\u4e3a\u533f\u540d\u8d21\u732e\u8005': 'Optional, will display as anonymous contributor',
     '\u53ef\u7559\u7a7a\uff0c\u53ea\u80fd\u586b\u5199\u6570\u5b57': 'Optional, digits only',
@@ -388,8 +388,11 @@
     '\u81ea\u52a8\u6267\u884c\u5168\u90e8\u6b65\u9aa4': 'Automatically execute all steps',
     'Cloud Mail \u7ba1\u7406\u5458\u5bc6\u7801': 'Cloud Mail admin password',
     'Cloudflare Temp Email \u67e5\u4fe1\u65b9\u5f0f': 'Cloudflare Temp Email lookup mode',
+    'Cloudflare Temp Email \u7ba1\u7406\u5458\u5bc6\u7801': 'Cloudflare Temp Email admin password',
     'Flow \u9009\u62e9': 'Flow selection',
     'IP\u4ee3\u7406\u6a21\u5f0f': 'IP proxy mode',
+    '\u670d\u52a1\u5730\u5740': 'Service URL',
+    '\u7ba1\u7406\u5bc6\u7801': 'Admin password',
   });
 
   const DYNAMIC_TEXT_EN_US = Object.freeze({
